@@ -1,0 +1,721 @@
+/* إعدادات عامة */
+body {
+    font-family: 'Arial', sans-serif;
+    /* التدرج اللوني المطلوب (لافندر/بنفسجي) */
+    background: linear-gradient(135deg, #2c1338, #4a2c5a);
+    color: #f0e6ff;
+    /* أبيض لافندر */
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* غلاف اللعبة */
+#game-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    transition: filter 0.5s ease;
+}
+
+#game-wrapper.blurred {
+    filter: blur(8px);
+}
+
+/* حاوية مدمجة للنقاط والمستوى */
+.info-group-left {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    background: rgba(44, 19, 56, 0.7);
+    border-radius: 10px;
+    border: 1px solid #4a2c5a;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    display: flex;
+    /* لوضع العناصر جنباً إلى جنب */
+    align-items: stretch;
+    /* لجعل الفاصل يمتد بكامل الارتفاع */
+}
+
+/* حاوية النقاط (الآن داخل المجموعة) */
+.score-container {
+    /* (تم حذف كل خصائص التموضع والخلفية والحدود) */
+    text-align: center;
+    padding: 20px;
+    /* الحشو الداخلي */
+}
+
+
+.score-container h2 {
+    margin: 0;
+    color: #d8bfd8;
+    /* لافندر فاتح */
+}
+
+#score {
+    margin: 5px 0 0;
+    font-size: 2.5rem;
+    color: #fff;
+}
+
+/* متتبع المستوى (الآن داخل المجموعة) */
+.difficulty-tracker {
+    /* (تم حذف كل خصائص التموضع والخلفية والحدود) */
+    text-align: center;
+    padding: 20px;
+    /* الحشو الداخلي */
+    width: auto;
+    /* إلغاء العرض الثابت */
+    transform: none;
+    /* إلغاء التحويل */
+    border-left: 1px solid #4a2c5a;
+    /* إضافة فاصل بصري */
+}
+
+.difficulty-tracker h2 {
+    margin: 0;
+    color: #d8bfd8;
+}
+
+#difficulty-level {
+    margin: 5px 0 0;
+    font-size: 2.5rem;
+    color: #fff;
+    transition: color 0.3s ease;
+}
+
+#difficulty-level.easy {
+    color: #4ade80;
+}
+
+#difficulty-level.medium {
+    color: #facc15;
+}
+
+#difficulty-level.hard {
+    color: #f87171;
+}
+
+/* حاوية المحاولات (على اليمين) */
+.lives-container {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    left: auto;
+    background: rgba(44, 19, 56, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #4a2c5a;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    width: 150px;
+    /* (إرجاع) للحجم الأصلي */
+}
+
+.lives-container h2 {
+    margin: 0;
+    color: #d8bfd8;
+}
+
+#lives-display {
+    margin-top: 10px;
+    display: flex;
+    /* (جديد) */
+    flex-wrap: wrap;
+    /* (جديد) السماح للقلوب بالالتفاف */
+    justify-content: center;
+    /* (جديد) توسيط القلوب عند الالتفاف */
+}
+
+/* تنسيق القلوب */
+#lives-display span {
+    font-size: 2rem;
+    color: #f87171;
+    /* أحمر (كما طلبت) */
+    margin: 0 3px;
+    transition: color 0.3s ease;
+}
+
+/* حاوية الاختبار الرئيسية */
+.quiz-container {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    padding: 30px;
+    width: 600px;
+    max-width: 90%;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.question-header h2 {
+    color: #f0e6ff;
+    border-bottom: 2px solid #4a2c5a;
+    padding-bottom: 10px;
+}
+
+/* تنسيق السؤال (مكان الكود سابقاً) */
+pre {
+    background: #23102b;
+    /* بنفسجي غامق جدا */
+    border: 1px solid #4a2c5a;
+    padding: 20px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #d8bfd8;
+
+    /* (تعديل مهم) إجبار السؤال ليكون من اليسار لليمين */
+    text-align: left;
+    direction: ltr;
+
+    overflow-x: auto;
+    white-space: pre-wrap;
+    /* للسماح بالتفاف النص */
+}
+
+/* حاوية الأزرار */
+.options-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* تنسيق الأزرار */
+.options-container button {
+    background: #4a2c5a;
+    /* بنفسجي */
+    color: #f0e6ff;
+    border: none;
+    padding: 15px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* الحركة عند تمرير الماوس */
+.options-container button:hover {
+    background-color: #6a4c7a;
+    /* بنفسجي أفتح */
+    transform: scale(1.03);
+}
+
+/* تنسيق التغذية الراجعة (صح/خطأ) */
+.feedback {
+    margin-top: 15px;
+    font-size: 1.2rem;
+    text-align: center;
+    height: 30px;
+}
+
+.feedback.correct {
+    color: #4ade80;
+}
+
+.feedback.wrong {
+    color: #f87171;
+    /* أحمر (كما طلبت) */
+}
+
+/* ... (باقي حركات الاهتزاز كما هي) ... */
+@keyframes correctShake {
+    0% {
+        transform: translateY(0)
+    }
+
+    20% {
+        transform: translateY(-10px)
+    }
+
+    40% {
+        transform: translateY(0)
+    }
+
+    60% {
+        transform: translateY(-5px)
+    }
+
+    80% {
+        transform: translateY(0)
+    }
+
+    100% {
+        transform: translateY(0)
+    }
+}
+
+@keyframes wrongShake {
+    0% {
+        transform: translateX(0)
+    }
+
+    25% {
+        transform: translateX(-10px)
+    }
+
+    50% {
+        transform: translateX(10px)
+    }
+
+    75% {
+        transform: translateX(-10px)
+    }
+
+    100% {
+        transform: translateX(0)
+    }
+}
+
+.quiz-container.correct-answer-animation {
+    animation: correctShake .5s ease-in-out
+}
+
+.quiz-container.wrong-answer-animation {
+    animation: wrongShake .4s ease-in-out
+}
+
+
+/* ==================================== */
+/* شاشة الخسارة (بقيت كما هي - حمراء) */
+/* ==================================== */
+#loss-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.loss-content {
+    background-color: rgba(115, 0, 0, 0.65);
+    padding: 40px;
+    text-align: center;
+    width: 100%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+    /* لضمان عدم تجاوز العرض */
+}
+
+.loss-content h2 {
+    margin: 0 0 15px 0;
+    font-size: 2.2rem;
+    color: #c90000;
+}
+
+/* تنسيق النقاط النهائية في شاشة الخسارة */
+.loss-content h3 {
+    color: #f0e6ff;
+    /* لون أبيض لافندر */
+    font-size: 1.8rem;
+    margin: 10px 0 20px 0;
+    /* مسافة قبل الزر */
+}
+
+#restart-btn-overlay {
+    background: #231010;
+    color: #d90429;
+    border: none;
+    padding: 10px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#restart-btn-overlay:hover {
+    background-color: #eee;
+}
+
+
+/* ==================================== */
+/* شاشة الإجابة الخاطئة */
+/* ==================================== */
+#wrong-answer-overlay {
+    display: none;
+    /* إخفاء افتراضي */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    /* تعتيم الخلفية */
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    /* توسيط عمودي */
+    cursor: pointer;
+}
+
+.wrong-overlay-content {
+    background-color: rgba(74, 44, 90, 0.85);
+    /* بنفسجي شفاف */
+    padding: 30px 40px;
+    text-align: center;
+    color: #f0e6ff;
+    width: 100%;
+    /* يملأ الجوانب */
+    box-sizing: border-box;
+    /* لضمان عدم تجاوز العرض بسبب الحشو */
+}
+
+.wrong-overlay-content h2 {
+    color: #f87171;
+    /* لون أحمر للخطأ */
+    margin-top: 0;
+    font-size: 2rem;
+}
+
+.wrong-overlay-content p {
+    font-size: 1.1rem;
+    color: #d8bfd8;
+}
+
+.wrong-overlay-content h3 {
+    font-size: 1.5rem;
+    color: #4ade80;
+    /* لون أخضر للإجابة الصحيحة */
+    margin: 10px 0;
+}
+
+.wrong-overlay-content small {
+    color: #d8bfd8;
+    opacity: 0.7;
+    font-style: italic;
+}
+
+/* ==================================== */
+/* تنسيق زر الترجمة */
+/* ==================================== */
+.question-header {
+    /* (مهم) نحتاج هذا لتموضع الزر بالداخل */
+    position: relative;
+}
+
+#translate-btn {
+    position: absolute;
+    top: -10px;
+    left: 15px;
+    background: #6a4c7a;
+    color: #f0e6ff;
+    border: 1px solid #d8bfd8;
+    border-radius: 4px;
+    /* (تعديل) حواف مربعة قليلاً */
+    padding: 8px 12px;
+    /* (تعديل) زيادة الحشو قليلاً */
+    font-size: 1.5rem;
+    /* (تعديل) زيادة حجم الخط */
+    font-family: 'Arial', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    z-index: 10;
+    line-height: 1;
+    /* (جديد) لضبط ارتفاع النص */
+}
+
+#translate-btn:hover {
+    background-color: #4a2c5a;
+}
+
+#translate-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ==================================== */
+/* أكواد الاستجابة للشاشات (@media) */
+/* ==================================== */
+
+/* --- الوضع العمودي للهاتف --- */
+@media (max-width: 768px) and (orientation: portrait) {
+
+    /* نجعل حاوية اللعبة تتوسط */
+    #game-wrapper {
+        flex-direction: column;
+        justify-content: center;
+        /* توسيط عمودي */
+        padding: 10px;
+        min-height: 100vh;
+    }
+
+    /* تحديد موقع الحاويات العلوية للهاتف */
+    .info-group-left,
+    .lives-container {
+        position: absolute;
+        transform: none;
+        top: 10px;
+        border-radius: 8px;
+        /* تقليل الحواف */
+    }
+
+    /* المجموعة اليسرى (النقاط + المستوى) */
+    .info-group-left {
+        left: 10px;
+        display: flex;
+        /* لإبقائها أفقية */
+        align-items: stretch;
+        padding: 0;
+        /* الحشو سيكون داخلي */
+        /* العرض: 55% من الشاشة */
+        width: 40%;
+        box-sizing: border-box;
+    }
+
+    /* حاوية المحاولات (اليمنى) */
+    .lives-container {
+        right: 10px;
+        padding: 5px 10px;
+        text-align: center;
+        /* العرض: 40% من الشاشة */
+        width: 40%;
+        box-sizing: border-box;
+    }
+
+    /* تنسيق مربع النقاط الداخلي للهاتف */
+    .score-container {
+        padding: 5px 10px;
+        text-align: center;
+        flex: 1;
+        /* اجعله يأخذ نصف المساحة */
+    }
+
+    /* تنسيق مربع المستوى الداخلي للهاتف */
+    .difficulty-tracker {
+        padding: 5px 10px;
+        text-align: center;
+        width: auto;
+        transform: none;
+        border-left: 1px solid #4a2c5a;
+        flex: 1;
+        /* اجعله يأخذ نصف المساحة */
+    }
+
+    /* حاوية الاختبار: (تصغيرها وإعطائها هامش علوي) */
+    .quiz-container {
+        width: 90%;
+        /* الحفاظ على العرض المناسب للوضع العمودي */
+        max-width: 600px;
+        padding: 15px;
+        margin-top: 75px;
+        /* (مهم) ترك مساحة للمعلومات */
+    }
+
+    /* الأزرار: عمودين بدلاً من عمود واحد لتقليل الطول */
+    .options-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    /* تصغير كل الخطوط والأزرار */
+    .score-container h2,
+    .difficulty-tracker h2,
+    .lives-container h2 {
+        font-size: 0.9rem;
+    }
+
+    #score,
+    #difficulty-level {
+        font-size: 1.5rem;
+    }
+
+    #lives-display span {
+        font-size: 1.2rem;
+        margin: 0 2px;
+    }
+
+    /* جعل القلوب تتوسط وتلتف */
+    #lives-display {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .quiz-container h2 {
+        font-size: 1rem;
+        padding-bottom: 5px;
+        /* تقصير العنوان لإعطاء مساحة للزر */
+        max-width: 70%;
+    }
+
+    pre {
+        font-size: 0.9rem;
+        padding: 10px;
+        line-height: 1.4;
+    }
+
+    .options-container button {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+
+    .feedback {
+        font-size: 1rem;
+        height: 20px;
+    }
+
+    /* زر الترجمة في الهاتف */
+    #translate-btn {
+        top: -15px;
+        left: 8px;
+        padding: 6px 10px;
+        /* (تعديل) زيادة الحشو قليلاً للهاتف */
+        font-size: 1rem;
+
+    }
+
+    /* تصغير خطوط شاشات النهاية */
+    .loss-content h2,
+    .wrong-overlay-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .loss-content h3,
+    /* النقاط النهائية */
+    .wrong-overlay-content h3 {
+        /* الإجابة الصحيحة */
+        font-size: 1.5rem;
+        margin: 10px 0;
+    }
+
+    .loss-content,
+    .wrong-overlay-content {
+        padding: 20px;
+    }
+}
+
+/* --- الوضع الأفقي للهاتف --- */
+@media (max-height: 500px) and (orientation: landscape) {
+
+    /* نجعل حاوية اللعبة تتوسط */
+    #game-wrapper {
+        flex-direction: column;
+        justify-content: center;
+        padding: 10px;
+        min-height: 100vh;
+    }
+
+    /* الحاويات العلوية في الوضع الأفقي */
+    .info-group-left,
+    .lives-container {
+        position: absolute;
+        transform: none;
+        top: 10px;
+        padding: 5px 10px;
+        border-radius: 8px;
+    }
+
+    /* المجموعة اليسرى (النقاط + المستوى) */
+    .info-group-left {
+        left: 10px;
+        display: flex;
+        align-items: stretch;
+        padding: 0;
+        /* الحشو سيكون داخلي */
+    }
+
+    /* حاوية المحاولات (اليمنى) */
+    .lives-container {
+        right: 10px;
+        text-align: center;
+    }
+
+    /* تنسيق مربع النقاط الداخلي */
+    .score-container {
+        padding: 5px 10px;
+        text-align: center;
+    }
+
+    /* تنسيق مربع المستوى الداخلي */
+    .difficulty-tracker {
+        padding: 5px 10px;
+        text-align: center;
+        width: auto;
+        transform: none;
+        border-left: 1px solid #4a2c5a;
+    }
+
+    /* حاوية الاختبار: (تصغيرها وإعطائها هامش علوي) */
+    .quiz-container {
+        width: 90%;
+        max-width: 600px;
+        padding: 15px;
+        margin-top: 75px;
+    }
+
+    /* الأزرار: إبقاؤها عمودين */
+    .options-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    /* تصغير كل الخطوط والأزرار */
+    .score-container h2,
+    .difficulty-tracker h2,
+    .lives-container h2 {
+        font-size: 0.9rem;
+    }
+
+    #score,
+    #difficulty-level {
+        font-size: 1.5rem;
+    }
+
+    #lives-display span {
+        font-size: 1.2rem;
+        margin: 0 2px;
+    }
+
+    .quiz-container h2 {
+        font-size: 1rem;
+        padding-bottom: 5px;
+    }
+
+    pre {
+        font-size: 0.9rem;
+        padding: 10px;
+        line-height: 1.4;
+    }
+
+    .options-container button {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+
+    .feedback {
+        font-size: 1rem;
+        height: 20px;
+    }
+
+    /* زر الترجمة في الوضع الأفقي */
+    #translate-btn {
+        top: -15px;
+        left: 8px;
+        padding: 6px 10px;
+        /* (تعديل) زيادة الحشو قليلاً للهاتف */
+        font-size: 1rem;
+    }
+
+    /* إصلاح شاشات الخطأ والخسارة لتناسب الارتفاع */
+    .loss-content h2,
+    .loss-content h3,
+    .wrong-overlay-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .wrong-overlay-content h3 {
+        font-size: 1.2rem;
+    }
+
+    .loss-content,
+    .wrong-overlay-content {
+        padding: 20px;
+    }
+}
